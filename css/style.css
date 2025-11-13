@@ -1,0 +1,48 @@
+
+/* Basic custom styling */
+body { padding-top:70px; font-family: Arial, Helvetica, sans-serif; background:#f8f9fa; }
+.hero { background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(245,245,250,1) 100%); }
+.hover-card:hover { transform: translateY(-6px); transition: all .25s ease; }
+.card img { height:180px; object-fit:cover; }
+.carousel-inner img { height: 420px; object-fit: cover; }
+.footer { background:#222; color:#ddd; }
+@media (max-width:576px) { .carousel-inner img { height:200px; } }
+
+
+
+
+
+
+    /* Action */
+    .action{
+        margin: 100px auto;
+        width: 80%;
+        background-image: linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),url(/images/Pakistan-K2-glacier.jpg);
+        background-position: center;
+        background-size: cover;
+        border-radius: 10px;
+        text-align: center;
+        padding: 100px 0;
+    }
+    .action h1{
+        color: #fff;
+        margin-top: 40px;
+        padding: 0;
+    }
+    .action-btn{
+        display: inline-block;
+    
+        color: white;
+        border: 1px solid white;
+        padding: 12px 34px;
+        font-size: 15px;
+        background: transparent;
+        cursor: pointer;
+    }
+    .action-btn:hover{
+        border: 1px solid white;
+        background-color: blue;
+        text-decoration: none;
+        transition: 1s;
+        color: white;
+    }

@@ -1,0 +1,41 @@
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Header Section */
+.feedback-section {
+  background: url('/images/zones/south_zone/Quaid-e-Azam\ Mausoleum.jpg') center/cover no-repeat;
+  height: 60vh;
+  position: relative;
+}
+
+.feedback-section .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.feedback-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Feedback Form */
+.feedback-form {
+  background-color: #f8f9fa;
+}
+
+.card {
+  background-color: #ffffff;
+}
+
+button.btn-success {
+  background-color: #5cb85c;
+  border: none;
+  transition: 0.3s;
+}
+
+button.btn-success:hover {
+  background-color: #4cae4c;
+}

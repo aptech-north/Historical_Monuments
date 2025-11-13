@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 Wonders of Pakistan - Echoes of Stones</title>
+  <link rel="icon" type="image/png" href="images/logo/logo.png">
+  <meta name="description" content="Discover the 7 Wonders of Pakistan - iconic landmarks that define Pakistan's rich history, culture, and architectural heritage.">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --secondary: #d97706;
+      --dark: #111827;
+      --light: #f9fafb;
+      --gray: #6b7280;
+      --gray-light: #e5e7eb;
+    }
+    
+    body {
+      background-color: var(--light);
+      font-family: 'Inter', sans-serif;
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      padding: 12px 0;
+    }
+
+    .navbar.scrolled {
+      padding: 8px 0;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--dark) !important;
+    }
+
+    .navbar-brand img {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: scale(1.1);
+    }
+
+    .nav-link {
+      color: var(--dark) !important;
+      font-weight: 500;
+      padding: 8px 16px !important;
+      margin: 0 4px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+      background-color: rgba(26, 86, 219, 0.05);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background-color: var(--primary);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 80%;
+    }
+
+    .dropdown-menu {
+      border: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .dropdown-item {
+      padding: 10px 16px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: rgba(26, 86, 219, 0.08);
+    }
+
+    /* Hero Section */
+    .wonders-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)),
+        url('images/Carousel/Rohtas_Fort_Gate.jpg') center/cover no-repeat;
+      height: 60vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+      margin-top: 76px;
+    }
+
+    .wonders-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(26, 86, 219, 0.2) 0%, rgba(217, 119, 6, 0.1) 100%);
+      z-index: 1;
+    }
+
+    .wonders-hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .wonders-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .wonders-hero p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+    }
+
+    /* Wonders Section */
+    .wonders-section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 3px;
+      background: var(--secondary);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Wonder Cards */
+    .wonder-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      height: 100%;
+      border: none;
+      position: relative;
+    }
+
+    .wonder-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .wonder-number {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      z-index: 2;
+    }
+
+    .wonder-img {
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .wonder-card:hover .wonder-img {
+      transform: scale(1.05);
+    }
+
+    .wonder-body {
+      padding: 25px;
+    }
+
+    .wonder-title {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .wonder-text {
+      color: var(--gray);
+      margin-bottom: 15px;
+    }
+
+    .wonder-features {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    .wonder-features li {
+      padding: 5px 0;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .wonder-features li i {
+      color: var(--secondary);
+      margin-right: 8px;
+    }
+
+    .btn-outline-primary {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 8px 20px;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-primary:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #d1d5db;
+      padding-top: 60px;
+    }
+
+    footer h6 {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    footer p {
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .footer-social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-social-icons a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .footer-logo img {
+      margin-right: 10px;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px 0;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .wonders-hero {
+        height: 50vh;
+        margin-top: 70px;
+      }
+      
+      .wonders-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .wonders-section {
+        padding: 60px 0;
+      }
+      
+      .section-header h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/logo/logo.png" alt="Echoes of Stones Logo" width="45" class="me-2">Echoes of Stones
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="package.html">Packages</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Explore</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="north.html">North Zone</a></li>
+              <li><a class="dropdown-item" href="south.html">South Zone</a></li>
+              <li><a class="dropdown-item" href="east.html">East Zone</a></li>
+              <li><a class="dropdown-item" href="west.html">West Zone</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="traveling.html">Travel Guide</a></li>
+              <li><a class="dropdown-item" href="feedback.html">Feedback</a></li>
+              <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
+              <li><a class="dropdown-item" href="wonders.html">7 Wonders</a></li>
+             
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="wonders-hero">
+    <div class="container">
+      <h1 data-aos="fade-up">7 Wonders of Pakistan</h1>
+      <p data-aos="fade-up" data-aos-delay="200">Explore the most iconic landmarks that define Pakistan's history and culture</p>
+    </div>
+  </section>
+
+  <!-- Wonders Section -->
+  <section class="wonders-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Discover the Wonders</h2>
+        <p>From ancient civilizations to modern marvels, explore Pakistan's most iconic landmarks that showcase the nation's rich heritage</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Wonder 1 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="wonder-card">
+            <div class="wonder-number">1</div>
+            <img src="images/Mohenjo-Daro.jpg" alt="Mohenjo-Daro" class="wonder-img">
+            <div class="wonder-body">
+              <h5 class="wonder-title">Mohenjo-Daro</h5>
+              <p class="wonder-text">An ancient Indus Valley civilization site dating back to 2500 BCE, showcasing early urban planning and advanced drainage systems.</p>
+              <ul class="wonder-features">
+                <li><i class="fas fa-calendar-alt"></i> 2500 BCE</li>
+                <li><i class="fas fa-map-marker-alt"></i> Sindh Province</li>
+                <li><i class="fas fa-landmark"></i> UNESCO World Heritage Site</li>
+              </ul>
+    
+            </div>
+          </div>
+        </div>
+
+        <!-- Wonder 2 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="wonder-card">
+            <div class="wonder-number">2</div>
+            <img src="images/zones/east_zone/Rohtas Fort (Jhelum).jpg" alt="Rohtas Fort" class="wonder-img">
+            <div class="wonder-body">
+              <h5 class="wonder-title">Rohtas Fort</h5>
+              <p class="wonder-text">A UNESCO World Heritage Site built by Sher Shah Suri near Jhelum, known for its grand defensive walls and strategic architecture.</p>
+              <ul class="wonder-features">
+                <li><i class="fas fa-calendar-alt"></i> 16th Century</li>
+                <li><i class="fas fa-map-marker-alt"></i> Jhelum District</li>
+                <li><i class="fas fa-landmark"></i> UNESCO World Heritage Site</li>
+              </ul>
+           
+            </div>
+          </div>
+        </div>
+
+        <!-- Wonder 3 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="wonder-card">
+            <div class="wonder-number">3</div>
+            <img src="images/Badshahi Mosque.jpg" alt="Badshahi Mosque" class="wonder-img">
+            <div class="wonder-body">
+              <h5 class="wonder-title">Badshahi Mosque</h5>
+              <p class="wonder-text">A Mughal-era masterpiece in Lahore, symbolizing the grandeur and artistic brilliance of Mughal architecture with its massive courtyard.</p>
+              <ul class="wonder-features">
+                <li><i class="fas fa-calendar-alt"></i> 1673 AD</li>
+                <li><i class="fas fa-map-marker-alt"></i> Lahore, Punjab</li>
+                <li><i class="fas fa-mosque"></i> Mughal Architecture</li>
+              </ul>
+             
+            </div>
+          </div>
+        </div>
+
+        <!-- Wonder 4 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="wonder-card">
+            <div class="wonder-number">4</div>
+            <img src="images/Minar-e-Pakistan.jpg" alt="Minar-e-Pakistan" class="wonder-img">
+            <div class="wonder-body">
+              <h5 class="wonder-title">Minar-e-Pakistan</h5>
+              <p class="wonder-text">Located in Lahore, it marks the historic site where the Pakistan Resolution was passed in 1940, leading to the creation of Pakistan.</p>
+              <ul class="wonder-features">
+                <li><i class="fas fa-calendar-alt"></i> 1968 AD</li>
+                <li><i class="fas fa-map-marker-alt"></i> Lahore, Punjab</li>
+                <li><i class="fas fa-history"></i> National Monument</li>
+              </ul>
+             
+            </div>
+          </div>
+        </div>
+
+        <!-- Wonder 5 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="wonder-card">
+            <div class="wonder-number">5</div>
+            <img src="images/Karakoram Highway.jpg" alt="Karakoram Highway" class="wonder-img">
+            <div class="wonder-body">
+              <h5 class="wonder-title">Karakoram Highway</h5>
+              <p class="wonder-text">Also called the 8th wonder of the world, it connects Pakistan and China through breathtaking mountain ranges at high altitudes.</p>
+              <ul class="wonder-features">
+                <li><i class="fas fa-calendar-alt"></i> 1978 AD</li>
+                <li><i class="fas fa-map-marker-alt"></i> Northern Areas</li>
+                <li><i class="fas fa-road"></i> World's Highest Highway</li>
+              </ul>
+            
+            </div>
+          </div>
+        </div>
+
+        <!-- Wonder 6 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="wonder-card">
+            <div class="wonder-number">6</div>
+            <img src="images/shah-jahan-mosque.jpg" alt="Shah Jahan Mosque" class="wonder-img">
+            <div class="wonder-body">
+              <h5 class="wonder-title">Shah Jahan Mosque</h5>
+              <p class="wonder-text">Built in Thatta during Mughal rule, it features intricate tile work and perfect acoustic design that carries sound throughout the mosque.</p>
+              <ul class="wonder-features">
+                <li><i class="fas fa-calendar-alt"></i> 1647 AD</li>
+                <li><i class="fas fa-map-marker-alt"></i> Thatta, Sindh</li>
+                <li><i class="fas fa-mosque"></i> Mughal Architecture</li>
+              </ul>
+        
+            </div>
+          </div>
+        </div>
+
+        <!-- Wonder 7 -->
+        <div class="col-md-6 col-lg-4 mx-auto" data-aos="fade-up" data-aos-delay="400">
+          <div class="wonder-card">
+            <div class="wonder-number">7</div>
+            <img src="images/Faisal Mosque.jpg" alt="Faisal Mosque" class="wonder-img">
+            <div class="wonder-body">
+              <h5 class="wonder-title">Faisal Mosque</h5>
+              <p class="wonder-text">Located in Islamabad, it's Pakistan's largest mosque, known for its unique desert tent-inspired design and modern Islamic architecture.</p>
+              <ul class="wonder-features">
+                <li><i class="fas fa-calendar-alt"></i> 1986 AD</li>
+                <li><i class="fas fa-map-marker-alt"></i> Islamabad</li>
+                <li><i class="fas fa-mosque"></i> Modern Islamic Architecture</li>
+              </ul>
+           
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center text-lg-start">
+    <div class="container p-4">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+          <div class="footer-logo">
+            <img src="images/logo/logo.png" alt="Echoes of Stones Logo" width="40">
+            <h6>Echoes of Stones</h6>
+          </div>
+          <p>Explore Pakistan's monuments, ancient cities, and cultural landmarks. Promoting heritage awareness through technology and education.</p>
+          <div class="footer-social-icons mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h6>Zones</h6>
+          <p><a href="north.html">North Zone</a></p>
+          <p><a href="south.html">South Zone</a></p>
+          <p><a href="east.html">East Zone</a></p>
+          <p><a href="west.html">West Zone</a></p>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+          <h6>Resources</h6>
+          <p><a href="gallery.html">Photo Gallery</a></p>
+          <p><a href="traveling.html">Travel Guide</a></p>
+          <p><a href="wonders.html">7 Wonders</a></p>
+          <p><a href="sitemap.html">Sitemap</a></p>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+          <h6>Contact Us</h6>
+          <p><i class="fas fa-home me-2"></i> Islamabad, Pakistan</p>
+          <p><i class="fas fa-envelope me-2"></i> info@echoesofstones.com</p>
+          <p><i class="fas fa-phone me-2"></i> +92 300 1234567</p>
+          <a href="contact.html" class="btn btn-outline-light btn-sm mt-2">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright text-center">
+      <div class="container">
+        <p class="mb-0">&copy; <span id="year"></span> Echoes of Stones — All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        document.querySelector('.navbar').classList.add('scrolled');
+      } else {
+        document.querySelector('.navbar').classList.remove('scrolled');
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+  </script>
+</body>
+</html>

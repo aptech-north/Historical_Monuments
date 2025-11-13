@@ -1,0 +1,49 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9f9f9;
+}
+
+/* Header */
+.sitemap-header {
+  position: relative;
+  background: url('/images/zones/north_zone/Baltit\ Fort\ \(Hunza\).jpg') center/cover no-repeat;
+  height: 60vh;
+}
+
+.sitemap-header .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.sitemap-header .content {
+  z-index: 2;
+}
+
+.sitemap-header h1 {
+  font-size: 3rem;
+  color: #fff;
+}
+
+.sitemap-header p {
+  color: #e0e0e0;
+}
+
+/* Card Styling */
+.card {
+  background: #ffffff;
+  border-radius: 1rem;
+}
+
+/* Links */
+.link-item {
+  color: #0f5132;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.link-item:hover {
+  color: #198754;
+  text-decoration: underline;
+}
